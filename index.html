@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مترجم تخصصی عمران</title>
+  <link rel="stylesheet" href="index.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700&display=swap" rel="stylesheet">
+  <script type="importmap">
+    {
+      "imports": {
+        "@google/genai": "https://esm.sh/@google/genai@^0.14.0"
+      }
+    }
+  </script>
+  <script type="module" src="index.tsx"></script>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>مترجم تخصصی عمران</h1>
+    </header>
+    <main>
+      <section class="input-section" aria-labelledby="input-heading">
+        <textarea id="prompt-input" placeholder="متن انگلیسی را برای ترجمه تخصصی جمله به جمله وارد کنید..." aria-label="ورودی متن انگلیسی"></textarea>
+        <button id="translate-button">ترجمه کن</button>
+      </section>
+      <section class="output-section" aria-labelledby="output-heading">
+        <div class="loader" id="loader" style="display: none;" role="status" aria-live="polite"></div>
+        <div id="output-container">
+          <p class="placeholder">ترجمه جمله به جمله در اینجا نمایش داده می‌شود.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
