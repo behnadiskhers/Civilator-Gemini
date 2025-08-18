@@ -117,6 +117,19 @@ header h1 {
   font-size: 1.1rem;
 }
 
+.original-text span,
+.translated-text span {
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+  padding: 2px 1px;
+  border-radius: 3px;
+}
+
+.word-highlight {
+  background-color: var(--primary-accent-color);
+  color: var(--background-color) !important;
+}
+
 .placeholder, .error {
   color: var(--text-color-secondary);
   font-style: italic;
