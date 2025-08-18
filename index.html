@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fa" dir="rtl">
+<html lang="fa" dir="ltr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -18,22 +18,80 @@
   <script type="module" src="index.tsx"></script>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <h1>مترجم تخصصی عمران</h1>
-    </header>
-    <main>
-      <section class="input-section" aria-labelledby="input-heading">
-        <textarea id="prompt-input" placeholder="متن انگلیسی را برای ترجمه تخصصی جمله به جمله وارد کنید..." aria-label="ورودی متن انگلیسی"></textarea>
-        <button id="translate-button">ترجمه کن</button>
-      </section>
-      <section class="output-section" aria-labelledby="output-heading">
-        <div class="loader" id="loader" style="display: none;" role="status" aria-live="polite"></div>
-        <div id="output-container">
-          <p class="placeholder">ترجمه جمله به جمله در اینجا نمایش داده می‌شود.</p>
+  <nav class="sidebar">
+    <div class="sidebar-header">
+      <h2>مترجم</h2>
+    </div>
+    <ul>
+      <li><a href="#" class="nav-link active" data-page="main-page" aria-current="page">صفحه اصلی</a></li>
+      <li><a href="#" class="nav-link" data-page="highlighted-page">کلمات هایلات شده</a></li>
+      <li><a href="#" class="nav-link" data-page="settings-page">تنظیمات</a></li>
+    </ul>
+  </nav>
+
+  <div class="main-content" dir="rtl">
+    <!-- Main Translator Page -->
+    <div id="main-page" class="page">
+      <div class="container">
+        <header>
+          <h1>مترجم تخصصی عمران</h1>
+        </header>
+        <main>
+          <section class="input-section" aria-labelledby="input-heading">
+            <textarea id="prompt-input" placeholder="متن انگلیسی را برای ترجمه تخصصی جمله به جمله وارد کنید..." aria-label="ورودی متن انگلیسی"></textarea>
+            <div class="controls-container">
+              <button id="translate-button">ترجمه کن</button>
+            </div>
+          </section>
+          <section class="output-section" aria-labelledby="output-heading">
+            <div class="loader" id="loader" style="display: none;" role="status" aria-live="polite"></div>
+            <div id="output-container">
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <!-- Highlighted Words Page -->
+    <div id="highlighted-page" class="page hidden">
+        <div class="container">
+            <header>
+                <h1>کلمات هایلایت شده</h1>
+            </header>
+            <main>
+                <div id="highlighted-words-container" class="highlight-grid">
+                    <!-- Highlighted words will be dynamically inserted here -->
+                </div>
+            </main>
         </div>
-      </section>
-    </main>
+    </div>
+
+    <!-- Settings Page -->
+    <div id="settings-page" class="page hidden">
+        <div class="container">
+            <header>
+                <h1>تنظیمات</h1>
+            </header>
+            <main class="settings-main">
+                <section class="settings-section">
+                    <h2>تنظیمات گفتار</h2>
+                    <div class="settings-container">
+                        <label for="speed-control">سرعت خواندن:</label>
+                        <input type="range" id="speed-control" min="0.5" max="2" value="1" step="0.1" aria-label="کنترل سرعت خواندن">
+                        <span id="speed-value">1.0x</span>
+                    </div>
+                </section>
+                <section class="settings-section">
+                    <h2>قالب برنامه</h2>
+                    <div id="theme-selector" class="theme-selector">
+                        <button class="theme-option" data-theme="default" aria-label="Default Dark Theme">پیش‌فرض تاریک</button>
+                        <button class="theme-option" data-theme="light" aria-label="Light Theme">روشن</button>
+                        <button class="theme-option" data-theme="ocean-blue" aria-label="Ocean Blue Theme">آبی اقیانوسی</button>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
   </div>
 </body>
 </html>
